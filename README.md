@@ -1,0 +1,44 @@
+# cdr_hud: Clean Read-Only HUD for FiveM
+> **v1.0.0, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
+
+A light, good-looking HUD that only *reads* your game: no money, items or server-side actions. One NUI loop, throttled updates, no `Wait(0)` spam.
+
+- **Frameworks:** Qbox, QBCore, ESX (auto-detected)
+- **Languages:** English, Italiano, العربية (full RTL layout)
+- **Dependencies:** [ox_lib](https://github.com/overextended/ox_lib) only. Everything else is optional and auto-detected.
+- **License:** MIT, free
+
+## Features
+- **Player:** health, armor, hunger, thirst, stress (if your framework provides it), stamina, oxygen underwater, voice indicator with talking state, range level and radio (needs pma-voice or anything that fills `LocalPlayer.state.proximity`)
+- **Vehicle:** speed (km/h or mph), fuel, gear (N / R / 1-8), seatbelt, engine health, optional harness flag
+- **Compass:** heading tape with N/NE/E... in your language, street and area name
+- **Own seatbelt:** toggle with `B` (rebindable in the FiveM key bindings). Client-side only: while buckled you can't open the door, and a soft chime reminds you when you drive unbuckled. Nothing is ever forced server-side.
+- **Settings menu (`/hud`):** toggle every element, km/h <-> mph, scale 70-130%, accent colour, left/right layout. Saved on the player's own PC (client KVP). Optional per-character server storage.
+- Auto-hide: armor/stress hide at 0, stamina while full, oxygen out of water, the HUD hides with the pause menu.
+- Fuel auto-detected: ox_fuel statebag, LegacyFuel, ps-fuel, cdn-fuel, or the native fuel level.
+
+## Install
+1. Drop `cdr_hud` in your resources and `ensure cdr_hud` **after** your framework and ox_lib.
+2. Language: `setr ox:locale "en"` (or `it`, `ar`) in server.cfg.
+3. Turn off other HUD resources (qb-hud, esx_hud...) so they don't double up.
+4. Optional: tweak `config.lua`, then use `/hud` in game.
+
+## Config
+`config.lua`: update intervals, default settings per element, auto-hide rules, compass street/zone, fuel source, seatbelt (key, exit block, warning speed, excluded vehicle classes), `PersistServerSide`.
+
+## Server-side persistence (optional)
+`Config.PersistServerSide = true` stores each player's HUD settings per character (citizenid / ESX identifier) in `data/settings.json` inside the resource. Input is validated and rate-limited. Off by default; the server is otherwise completely idle.
+
+## For developers
+Client exports:
+```lua
+exports.cdr_hud:OpenMenu()            -- open the settings menu
+exports.cdr_hud:IsSeatbeltOn()        -- belt or harness
+exports.cdr_hud:SetHarness(true)      -- show the harness flag (also counts as belted)
+exports.cdr_hud:SetVisible(false)     -- hide the HUD (cinematic / photo mode)
+```
+State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state.harness`.
+
+## Support
+Discord: https://discord.gg/N7MJxzhPAS (#support, #bug-reports). English, Italiano, العربية.
+Made by Cedar Scripts.

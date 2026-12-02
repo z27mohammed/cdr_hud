@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>cdr_hud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="hidden" data-layout="left">
+
+    <div id="compass" class="compass hidden" dir="ltr">
+      <div class="heading"><b id="hdg">0</b>°</div>
+      <div class="tape-wrap">
+        <div class="tape" id="tape"></div>
+        <div class="needle"></div>
+      </div>
+      <div class="where"><span id="street"></span><span id="zone"></span></div>
+    </div>
+
+    <div id="player" class="cluster player">
+      <div id="gauges" class="gauges"></div>
+    </div>
+
+    <div id="vehicle" class="cluster vehicle hidden">
+      <div class="speedo" id="speedo">
+        <div class="speed" dir="ltr"><b id="speed">0</b><span id="unit" data-i18n="unit_kmh">km/h</span></div>
+        <div class="gear" id="gear">N</div>
+      </div>
+      <div class="bars">
+        <div class="bar hidden" id="fuelBar"><i id="fuelIc"></i><div class="track"><div class="fill" id="fuelFill"></div></div><em id="fuelVal">0</em></div>
+        <div class="bar hidden" id="engBar"><i id="engIc"></i><div class="track"><div class="fill" id="engFill"></div></div><em id="engVal">0</em></div>
+      </div>
+      <div class="flags">
+        <div class="flag hidden" id="beltFlag"><i id="beltIc"></i><span data-i18n="ui_belt">Belt</span></div>
+        <div class="flag hidden harness" id="harnessFlag"><span data-i18n="ui_harness">Harness</span></div>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
