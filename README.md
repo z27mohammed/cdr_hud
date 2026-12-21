@@ -39,6 +39,13 @@ exports.cdr_hud:SetVisible(false)     -- hide the HUD (cinematic / photo mode)
 ```
 State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state.harness`.
 
+## More from Cedar Scripts
+Cedar Scripts also makes paid FiveM scripts. Full store: https://cedarscripts.gumroad.com
+
+- [Excavation](https://cedarscripts.gumroad.com/l/cdr-excavation): €22.99
+- [Paparazzi](https://cedarscripts.gumroad.com/l/cdr-paparazzi): €17.99
+- [Busking Pro](https://cedarscripts.gumroad.com/l/cdr-busking-pro): €7.99
+
 ## Support
 Discord: https://discord.gg/N7MJxzhPAS (#support, #bug-reports). English, Italiano, العربية.
 Made by Cedar Scripts.
