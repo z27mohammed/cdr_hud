@@ -1,4 +1,4 @@
-# cdr_hud: Clean Read-Only HUD for FiveM
+# cdr_hud: free FiveM HUD for Qbox, QBCore and ESX
 > **v1.0.0, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
 
 A light, good-looking HUD that only *reads* your game: no money, items or server-side actions. One NUI loop, throttled updates, no `Wait(0)` spam.
@@ -22,6 +22,8 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 - Fuel auto-detected: ox_fuel statebag, LegacyFuel, ps-fuel, cdn-fuel, or the native fuel level.
 
 ## Install
+**[Download cdr_hud.zip](https://github.com/z27mohammed/cdr_hud/releases/latest/download/cdr_hud.zip)** and unpack it.
+
 1. Drop `cdr_hud` in your resources and `ensure cdr_hud` **after** your framework and ox_lib.
 2. Language: `setr ox:locale "en"` (or `it`, `ar`) in server.cfg.
 3. Turn off other HUD resources (qb-hud, esx_hud...) so they don't double up.
