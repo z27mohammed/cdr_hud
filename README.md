@@ -3,6 +3,10 @@
 
 A light, good-looking HUD that only *reads* your game: no money, items or server-side actions. One NUI loop, throttled updates, no `Wait(0)` spam.
 
+<p><img src=".github/media/hud.png" width="49%" alt="HUD while driving"> <img src=".github/media/hud-arabic.png" width="49%" alt="HUD while driving, Arabic, right to left"></p>
+
+*UI renders: English and Arabic.*
+
 - **Frameworks:** Qbox, QBCore, ESX (auto-detected)
 - **Languages:** English, Italiano, العربية (full RTL layout)
 - **Dependencies:** [ox_lib](https://github.com/overextended/ox_lib) only. Everything else is optional and auto-detected.
@@ -42,6 +46,9 @@ State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state
 ## More from Cedar Scripts
 **HUD Pro** is the big version of this HUD: players drag every element where they want it, you publish a default layout for the whole server and lock what should stay put. 8 status styles, 7 speedometers, instruments for aircraft and boats. Players can import their settings from this free HUD.
 
+[![HUD Pro](.github/media/hud-pro.png)](https://cedarscripts.gumroad.com/l/cdr-hud-pro)
+
+- **Free:** [cdr_loading](https://github.com/z27mohammed/cdr_loading), a loading screen you can play
 - [HUD Pro](https://cedarscripts.gumroad.com/l/cdr-hud-pro), €19.99: HUD that players rearrange by dragging, with a server default and locks
 - [Cedar UI](https://cedarscripts.gumroad.com/l/cdr-ui), €19.99: notifications, menus, dialogs, progress and 8 skill checks in 6 themes
 - [Cedar Arcade](https://cedarscripts.gumroad.com/l/cdr-arcade), €24.99: 8 original arcade games on cabinets you place, with tickets and tournaments
