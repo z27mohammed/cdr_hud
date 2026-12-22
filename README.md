@@ -40,11 +40,16 @@ exports.cdr_hud:SetVisible(false)     -- hide the HUD (cinematic / photo mode)
 State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state.harness`.
 
 ## More from Cedar Scripts
-Cedar Scripts also makes paid FiveM scripts. Full store: https://cedarscripts.gumroad.com
+**HUD Pro** is the big version of this HUD: players drag every element where they want it, you publish a default layout for the whole server and lock what should stay put. 8 status styles, 7 speedometers, instruments for aircraft and boats. Players can import their settings from this free HUD.
 
-- [Excavation](https://cedarscripts.gumroad.com/l/cdr-excavation): €22.99
-- [Paparazzi](https://cedarscripts.gumroad.com/l/cdr-paparazzi): €17.99
-- [Busking Pro](https://cedarscripts.gumroad.com/l/cdr-busking-pro): €7.99
+- [HUD Pro](https://cedarscripts.gumroad.com/l/cdr-hud-pro), €19.99: HUD that players rearrange by dragging, with a server default and locks
+- [Cedar UI](https://cedarscripts.gumroad.com/l/cdr-ui), €19.99: notifications, menus, dialogs, progress and 8 skill checks in 6 themes
+- [Cedar Arcade](https://cedarscripts.gumroad.com/l/cdr-arcade), €24.99: 8 original arcade games on cabinets you place, with tickets and tournaments
+- [Excavation](https://cedarscripts.gumroad.com/l/cdr-excavation), €22.99: co-op archaeology job
+- [Paparazzi](https://cedarscripts.gumroad.com/l/cdr-paparazzi), €17.99: celebrity photo job
+- [Busking Pro](https://cedarscripts.gumroad.com/l/cdr-busking-pro), €7.99: bands, rhythm charts and a leaderboard for `cdr_busking`
+
+Full store: https://cedarscripts.gumroad.com
 
 ## Support
 Discord: https://discord.gg/N7MJxzhPAS (#support, #bug-reports). English, Italiano, العربية.
