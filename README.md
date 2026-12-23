@@ -48,7 +48,9 @@ State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state
 ## More from Cedar Scripts
 **HUD Pro** is the big version of this HUD: players drag every element where they want it, you publish a default layout for the whole server and lock what should stay put. 8 status styles, 7 speedometers, instruments for aircraft and boats. Players can import their settings from this free HUD. **[Drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/)**, nothing to install.
 
-[![HUD Pro](.github/media/hud-pro.png)](https://cedarscripts.gumroad.com/l/cdr-hud-pro)
+[![HUD Pro: seven speedometers, editor, status styles](.github/media/hud-pro.gif)](https://z27mohammed.github.io/cedar-demos/hud-pro/)
+
+*3D render with the real interface. Click to drive with it in your browser.*
 
 - **Free:** [cdr_loading](https://github.com/z27mohammed/cdr_loading), a loading screen you can play
 - [HUD Pro](https://cedarscripts.gumroad.com/l/cdr-hud-pro), €19.99: HUD that players rearrange by dragging, with a server default and locks. **[Try it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/)**
