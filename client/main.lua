@@ -95,6 +95,37 @@ end
 
 -- ---------------------------------------------------------------- seatbelt
 
+-- Scripts with a belt of their own. Two belt scripts on one key can lock a player in the car (one opens the belt with
+-- the same press that closes the other), so ours steps back while one of these runs and the HUD only shows their belt.
+local BELT_SCRIPTS = Config.Seatbelt.scripts or { 'qbx_seatbelt', 'qb-smallresources' }
+local outside = { belt = false, harness = false, at = 0 } -- what qb-smallresources reports
+
+local function beltScript()
+    for i = 1, #BELT_SCRIPTS do
+        local state = GetResourceState(BELT_SCRIPTS[i])
+        if state == 'started' or state == 'starting' then return BELT_SCRIPTS[i] end
+    end
+end
+
+-- qb-smallresources keeps its belt to itself and only offers exports
+local function pollOutside()
+    if GetGameTimer() - outside.at < 300 then return end
+    outside.at = GetGameTimer()
+    outside.belt, outside.harness = false, false
+    if GetResourceState('qb-smallresources') ~= 'started' then return end
+    local ok, on = pcall(function() return exports['qb-smallresources']:HasSeatbeltOn() end)
+    outside.belt = ok and on == true
+    ok, on = pcall(function() return exports['qb-smallresources']:HasHarness() end)
+    outside.harness = ok and on == true
+end
+
+---@return boolean belted, boolean harness
+local function beltState()
+    pollOutside()
+    local harness = LocalPlayer.state.harness == true or outside.harness
+    return belt or harness or outside.belt or (beltScript() ~= nil and LocalPlayer.state.seatbelt == true), harness
+end
+
 local function classHasBelt(veh)
     local class = GetVehicleClass(veh)
     for i = 1, #Config.Seatbelt.excludeClasses do
@@ -124,7 +155,8 @@ end
 
 local function toggleBelt()
     local veh = cache.vehicle
-    if not Config.Seatbelt.enabled or not veh or not classHasBelt(veh) then return end
+    if not Config.Seatbelt.enabled or not veh or beltScript() then return end
+    if not belt and not classHasBelt(veh) then return end -- opening the belt always works
     setBelt(not belt)
     if Config.Seatbelt.sounds then
         PlaySoundFrontend(-1, belt and 'TOGGLE_ON' or 'TOGGLE_OFF', 'HUD_FRONTEND_DEFAULT_SOUNDSET', true)
@@ -143,8 +175,9 @@ if Config.Seatbelt.enabled then
     })
 end
 
-lib.onCache('vehicle', function(value)
-    if not value and belt then setBelt(false) end
+lib.onCache('vehicle', function()
+    -- Also when a script moves the player straight into another vehicle: he could not leave a motorcycle with a belt on
+    if belt then setBelt(false) end
 end)
 
 -- ---------------------------------------------------------------- readers
@@ -247,7 +280,7 @@ local function buildPayload()
     if veh and veh ~= 0 then
         local ms = GetEntitySpeed(veh)
         local class = GetVehicleClass(veh)
-        local harness = LocalPlayer.state.harness == true
+        local belted, harness = beltState()
         local hasBelt = Config.Seatbelt.enabled and classHasBelt(veh)
         local gear = GetVehicleCurrentGear(veh)
         if gear == 0 then
@@ -257,12 +290,12 @@ local function buildPayload()
             s = round(ms * (settings.mph and 2.236936 or 3.6)),
             f = (show.fuel and class ~= 13) and round(getFuel(veh)) or nil,
             g = show.gear and gear or nil,
-            b = (show.seatbelt and hasBelt) and (belt or harness) or nil,
             hn = harness or nil,
             e = show.engine and clamp(round(GetVehicleEngineHealth(veh) / 10), 0, 100) or nil,
             on = GetIsVehicleEngineRunning(veh) or nil,
         }
-        if Config.Seatbelt.warn and hasBelt and not belt and not harness
+        if show.seatbelt and hasBelt then p.veh.b = belted end -- false = open, the page shows that too
+        if Config.Seatbelt.warn and hasBelt and not belted
             and ms * 3.6 > Config.Seatbelt.warnSpeed and GetGameTimer() - lastWarn > 4000 then
             lastWarn = GetGameTimer()
             PlaySoundFrontend(-1, 'Beep_Red', 'DLC_HEIST_HACKING_SNAKE_SOUNDS', true)
@@ -286,6 +319,7 @@ CreateThread(function()
     sendInit()
     while true do
         local wait = cache.vehicle and Config.Interval.vehicle or Config.Interval.onFoot
+        if belt and beltScript() then setBelt(false) end -- a belt script was started later: it takes over
         local show = not forcedHidden and Bridge.IsLoaded()
             and not (Config.HideWhenPaused and IsPauseMenuActive())
         setVisible(show)
@@ -436,6 +470,6 @@ end
 -- ---------------------------------------------------------------- exports for other resources
 
 exports('OpenMenu', openMain)
-exports('IsSeatbeltOn', function() return belt or LocalPlayer.state.harness == true end)
+exports('IsSeatbeltOn', function() return (beltState()) end)
 exports('SetHarness', function(value) LocalPlayer.state:set('harness', value and true or false, false) end)
 exports('SetVisible', function(value) forcedHidden = not value end)

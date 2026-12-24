@@ -5,7 +5,7 @@ lua54 'yes'
 name 'cdr_hud'
 author 'Cedar Scripts'
 description 'Clean, light, read-only HUD: health, armor, hunger, thirst, stress, stamina, oxygen, voice, speedometer, fuel, gear, seatbelt, compass. Qbox / QBCore / ESX. EN / IT / AR (RTL). Support: discord.gg/N7MJxzhPAS'
-version '1.0.0'
+version '1.0.1'
 license 'MIT'
 
 dependencies {

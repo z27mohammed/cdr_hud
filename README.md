@@ -1,5 +1,5 @@
 # cdr_hud: free FiveM HUD for Qbox, QBCore and ESX
-> **v1.0.0, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
+> **v1.0.1, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
 
 A light, good-looking HUD that only *reads* your game: no money, items or server-side actions. One NUI loop, throttled updates, no `Wait(0)` spam.
 
@@ -16,7 +16,7 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 - **Player:** health, armor, hunger, thirst, stress (if your framework provides it), stamina, oxygen underwater, voice indicator with talking state, range level and radio (needs pma-voice or anything that fills `LocalPlayer.state.proximity`)
 - **Vehicle:** speed (km/h or mph), fuel, gear (N / R / 1-8), seatbelt, engine health, optional harness flag
 - **Compass:** heading tape with N/NE/E... in your language, street and area name
-- **Own seatbelt:** toggle with `B` (rebindable in the FiveM key bindings). Client-side only: while buckled you can't open the door, and a soft chime reminds you when you drive unbuckled. Nothing is ever forced server-side.
+- **Own seatbelt:** toggle with `B` (rebindable in the FiveM key bindings). Client-side only: while buckled you can't open the door, and a soft chime reminds you when you drive unbuckled. Nothing is ever forced server-side. If `qbx_seatbelt` or `qb-smallresources` runs, that script keeps the belt and the HUD only shows it.
 - **Settings menu (`/hud`):** toggle every element, km/h <-> mph, scale 70-130%, accent colour, left/right layout. Saved on the player's own PC (client KVP). Optional per-character server storage.
 - Auto-hide: armor/stress hide at 0, stamina while full, oxygen out of water, the HUD hides with the pause menu.
 - Fuel auto-detected: ox_fuel statebag, LegacyFuel, ps-fuel, cdn-fuel, or the native fuel level.
@@ -26,11 +26,13 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 
 1. Drop `cdr_hud` in your resources and `ensure cdr_hud` **after** your framework and ox_lib.
 2. Language: `setr ox:locale "en"` (or `it`, `ar`) in server.cfg.
-3. Turn off other HUD resources (qb-hud, esx_hud...) so they don't double up.
+3. Turn off other HUD resources (qb-hud, qbx_hud, esx_hud...) so they don't double up. Your belt script (`qbx_seatbelt`, `qb-smallresources`) can stay, the HUD steps back by itself. Any other belt script: add its name to `Config.Seatbelt.scripts`.
 4. Optional: tweak `config.lua`, then use `/hud` in game.
 
+**Stress on Qbox and QBCore:** the framework's stock HUDs (`qbx_hud`, `qb-hud`) also raise and lower stress. This HUD only shows the value, so without them stress stays where it is unless another script changes it. No stress on your server? Set `stress = false` in `Config.Defaults.show`.
+
 ## Config
-`config.lua`: update intervals, default settings per element, auto-hide rules, compass street/zone, fuel source, seatbelt (key, exit block, warning speed, excluded vehicle classes), `PersistServerSide`.
+`config.lua`: update intervals, default settings per element, auto-hide rules, compass street/zone, fuel source, seatbelt (key, exit block, warning speed, excluded vehicle classes, other belt scripts), `PersistServerSide`.
 
 ## Server-side persistence (optional)
 `Config.PersistServerSide = true` stores each player's HUD settings per character (citizenid / ESX identifier) in `data/settings.json` inside the resource. Input is validated and rate-limited. Off by default; the server is otherwise completely idle.
@@ -44,6 +46,20 @@ exports.cdr_hud:SetHarness(true)      -- show the harness flag (also counts as b
 exports.cdr_hud:SetVisible(false)     -- hide the HUD (cinematic / photo mode)
 ```
 State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state.harness`.
+
+## Changelog
+**1.0.1** (2026-12-24), please update if you run Qbox or QBCore:
+- Fixed: with `qbx_seatbelt` running, both scripts reacted to `B` and players could get locked in their car.
+- Fixed: the red "Belt" light for an open seatbelt never showed.
+- Fixed: a player moved straight from a car onto a motorcycle kept the belt on and could not get off.
+
+Changed files: `client/main.lua`, `config.lua` (one new line, your old config keeps working), `fxmanifest.lua`.
+
+## Italiano
+HUD gratuito per FiveM, per Qbox, QBCore ed ESX: vita, armatura, fame, sete, stress, voce, tachimetro, carburante, marcia, cintura e bussola. Ogni giocatore sceglie con `/hud` cosa vedere, km/h o mph, dimensione, colore e lato dello schermo. Serve solo ox_lib. Lingua: `setr ox:locale "it"`. Disattiva gli altri HUD (qb-hud, qbx_hud, esx_hud).
+
+## العربية
+هود مجاني لسيرفرات FiveM يعمل مع Qbox و QBCore و ESX: الصحة والدرع والجوع والعطش والتوتر والصوت وعداد السرعة والوقود والغيار وحزام الأمان والبوصلة. يختار كل لاعب عبر الأمر `/hud` ما يظهر له، وكم/س أو ميل/س، والحجم واللون وجهة الشاشة. يحتاج إلى ox_lib فقط. اللغة: `setr ox:locale "ar"`. عطّل أي هود آخر (qb-hud أو qbx_hud أو esx_hud).
 
 ## More from Cedar Scripts
 **HUD Pro** is the big version of this HUD: players drag every element where they want it, you publish a default layout for the whole server and lock what should stay put. 8 status styles, 7 speedometers, instruments for aircraft and boats. Players can import their settings from this free HUD. **[Drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/)**, nothing to install.

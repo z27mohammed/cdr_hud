@@ -56,6 +56,9 @@ Config.Fuel = {
 
 Config.Seatbelt = {
     enabled = true,
+    -- Scripts with a belt of their own. While one of them runs, the key and the exit block below stay off and the HUD
+    -- only shows that belt. Two belt scripts on one key can lock players in their car.
+    scripts = { 'qbx_seatbelt', 'qb-smallresources' },
     key = 'B',                      -- default key; every player can rebind it in Settings > Key Bindings > FiveM
     blockExit = true,               -- cannot leave the vehicle while the belt is on (client-side only)
     warn = true,                    -- soft chime while driving unbuckled
