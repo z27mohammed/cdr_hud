@@ -7,6 +7,8 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 
 *UI renders: English and Arabic.*
 
+**Want players to move every element themselves, or instruments for aircraft and boats?** That is HUD Pro, the paid big version: [drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/). This HUD stays free.
+
 - **Frameworks:** Qbox, QBCore, ESX (auto-detected)
 - **Languages:** English, Italiano, العربية (full RTL layout)
 - **Dependencies:** [ox_lib](https://github.com/overextended/ox_lib) only. Everything else is optional and auto-detected.
