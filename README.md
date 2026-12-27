@@ -1,11 +1,13 @@
 # cdr_hud: free FiveM HUD for Qbox, QBCore and ESX
 > **v1.0.1, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
 
+**[▶ Drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud/)**, nothing to install.
+
 A light, good-looking HUD that only *reads* your game: no money, items or server-side actions. One NUI loop, throttled updates, no `Wait(0)` spam.
 
-<p><img src=".github/media/hud.png" width="49%" alt="HUD while driving"> <img src=".github/media/hud-arabic.png" width="49%" alt="HUD while driving, Arabic, right to left"></p>
+<p><a href="https://z27mohammed.github.io/cedar-demos/hud/"><img src=".github/media/hud.png" width="49%" alt="HUD while driving"></a> <a href="https://z27mohammed.github.io/cedar-demos/hud/ar/"><img src=".github/media/hud-arabic.png" width="49%" alt="HUD while driving, Arabic, right to left"></a></p>
 
-*UI renders: English and Arabic.*
+*UI renders: English and Arabic. Click one to try it.*
 
 **Want players to move every element themselves, or instruments for aircraft and boats?** That is HUD Pro, the paid big version: [drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/). This HUD stays free.
 
