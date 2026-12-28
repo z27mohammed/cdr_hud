@@ -1,5 +1,5 @@
 # cdr_hud: free FiveM HUD for Qbox, QBCore and ESX
-> **v1.1.0, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
+> **v1.1.1, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
 
 **[▶ Drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud/)**, nothing to install.
 
@@ -33,6 +33,8 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 3. Turn off other HUD resources (qb-hud, qbx_hud, esx_hud...) so they don't double up. Your belt script (`qbx_seatbelt`, `qb-smallresources`) can stay, the HUD steps back by itself. Any other belt script: add its name to `Config.Seatbelt.scripts`.
 4. Optional: tweak `config.lua`, then use `/hud` in game.
 
+FiveM for GTAV Enhanced: the server side starts there (server build 182), the part that runs on the player's PC has not been tried yet.
+
 **Stress on Qbox and QBCore:** the framework's stock HUDs (`qbx_hud`, `qb-hud`) also raise and lower stress. This HUD only shows the value, so without them stress stays where it is unless another script changes it. No stress on your server? Set `stress = false` in `Config.Defaults.show`.
 
 ## Config
@@ -40,6 +42,8 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 
 ## Server-side persistence (optional)
 `Config.PersistServerSide = true` stores each player's HUD settings per character (citizenid / ESX identifier) in `data/settings.json` inside the resource. Input is validated and rate-limited. Off by default; the server is otherwise completely idle.
+
+**Keep the `data/` folder when you update**, the saved settings are in it. If the folder is missing, the server cannot save and says so in the console.
 
 ## For developers
 Client exports:
@@ -52,6 +56,12 @@ exports.cdr_hud:SetVisible(false)     -- hide the HUD (cinematic / photo mode)
 State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state.harness`.
 
 ## Changelog
+**1.1.1** (2026-12-28):
+- Fixed: with `Config.PersistServerSide = true` nothing was saved, because the `data/` folder was missing in the download. Players keep the HUD they have now: it is on their own PC and goes to the server with their next change.
+- If the server cannot write the file, the console says so.
+
+Changed files: `server/main.lua`, `fxmanifest.lua`, new folder `data/`. Your old `config.lua` keeps working.
+
 **1.1.0** (2026-12-28):
 - Seven new languages: Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. Set them with `setr ox:locale`, for example `"de"` or `"pt-br"`.
 

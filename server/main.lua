@@ -47,18 +47,23 @@ AddEventHandler('playerDropped', function()
     lastSave[source] = nil
 end)
 
+local told = false
+local function save()
+    local ok = SaveResourceFile(GetCurrentResourceName(), FILE, json.encode(store), -1)
+    dirty = not ok or ok == 0 -- not written: try again in a minute
+    if dirty and not told then
+        print(('^1[cdr_hud] The HUD settings of the players cannot be saved: %s cannot be written. Does the folder "data" exist in this resource, and may the server write in it?^7'):format(FILE))
+    end
+    told = dirty
+end
+
 CreateThread(function()
     while true do
         Wait(60000)
-        if dirty then
-            dirty = false
-            SaveResourceFile(GetCurrentResourceName(), FILE, json.encode(store), -1)
-        end
+        if dirty then save() end
     end
 end)
 
 AddEventHandler('onResourceStop', function(res)
-    if res == GetCurrentResourceName() and dirty then
-        SaveResourceFile(res, FILE, json.encode(store), -1)
-    end
+    if res == GetCurrentResourceName() and dirty then save() end
 end)
