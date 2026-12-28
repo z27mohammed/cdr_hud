@@ -1,5 +1,5 @@
 # cdr_hud: free FiveM HUD for Qbox, QBCore and ESX
-> **v1.0.1, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
+> **v1.1.0, free.** Made by Cedar Scripts. Support, feedback and bug reports: https://discord.gg/N7MJxzhPAS
 
 **[▶ Drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud/)**, nothing to install.
 
@@ -12,7 +12,7 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 **Want players to move every element themselves, or instruments for aircraft and boats?** That is HUD Pro, the paid big version: [drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/). This HUD stays free.
 
 - **Frameworks:** Qbox, QBCore, ESX (auto-detected)
-- **Languages:** English, Italiano, العربية (full RTL layout)
+- **Languages:** English, Italiano, العربية (full RTL layout), Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. German, French, Spanish, Brazilian Portuguese, Turkish, Polish and Dutch are new. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS)
 - **Dependencies:** [ox_lib](https://github.com/overextended/ox_lib) only. Everything else is optional and auto-detected.
 - **License:** MIT, free
 
@@ -29,7 +29,7 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 **[Download cdr_hud.zip](https://github.com/z27mohammed/cdr_hud/releases/latest/download/cdr_hud.zip)** and unpack it.
 
 1. Drop `cdr_hud` in your resources and `ensure cdr_hud` **after** your framework and ox_lib.
-2. Language: `setr ox:locale "en"` (or `it`, `ar`) in server.cfg.
+2. Language: `setr ox:locale "en"` (or `it`, `ar`, `de`, `fr`, `es`, `pt-br`, `tr`, `pl`, `nl`) in server.cfg.
 3. Turn off other HUD resources (qb-hud, qbx_hud, esx_hud...) so they don't double up. Your belt script (`qbx_seatbelt`, `qb-smallresources`) can stay, the HUD steps back by itself. Any other belt script: add its name to `Config.Seatbelt.scripts`.
 4. Optional: tweak `config.lua`, then use `/hud` in game.
 
@@ -52,6 +52,11 @@ exports.cdr_hud:SetVisible(false)     -- hide the HUD (cinematic / photo mode)
 State (client-local statebags): `LocalPlayer.state.seatbelt`, `LocalPlayer.state.harness`.
 
 ## Changelog
+**1.1.0** (2026-12-28):
+- Seven new languages: Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. Set them with `setr ox:locale`, for example `"de"` or `"pt-br"`.
+
+Your old `config.lua` keeps working.
+
 **1.0.1** (2026-12-24), please update if you run Qbox or QBCore:
 - Fixed: with `qbx_seatbelt` running, both scripts reacted to `B` and players could get locked in their car.
 - Fixed: the red "Belt" light for an open seatbelt never showed.

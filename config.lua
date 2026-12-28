@@ -1,6 +1,6 @@
 Config = {}
 
--- Language comes from ox_lib: `setr ox:locale "en"` / "it" / "ar" in server.cfg.
+-- Language comes from ox_lib: `setr ox:locale "en"` in server.cfg. There are "en", "it", "ar", "de", "fr", "es", "pt-br", "tr", "pl", "nl".
 
 Config.Debug = false
 Config.Command = 'hud'              -- /hud opens the settings menu (set false to disable the command)
