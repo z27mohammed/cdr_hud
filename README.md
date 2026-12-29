@@ -9,7 +9,7 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 
 *UI renders: English and Arabic. Click one to try it.*
 
-**Want players to move every element themselves, or instruments for aircraft and boats?** That is HUD Pro, the paid big version: [drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/). This HUD stays free.
+**Want players to move every element themselves, or instruments for aircraft and boats?** That is HUD Pro, the paid big version: [compare the two](#this-hud-or-hud-pro) or [drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/).
 
 - **Frameworks:** Qbox, QBCore, ESX (auto-detected)
 - **Languages:** English, Italiano, العربية (full RTL layout), Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. German, French, Spanish, Brazilian Portuguese, Turkish, Polish and Dutch are new. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS)
@@ -24,6 +24,26 @@ A light, good-looking HUD that only *reads* your game: no money, items or server
 - **Settings menu (`/hud`):** toggle every element, km/h <-> mph, scale 70-130%, accent colour, left/right layout. Saved on the player's own PC (client KVP). Optional per-character server storage.
 - Auto-hide: armor/stress hide at 0, stamina while full, oxygen out of water, the HUD hides with the pause menu.
 - Fuel auto-detected: ox_fuel statebag, LegacyFuel, ps-fuel, cdn-fuel, or the native fuel level.
+
+## This HUD or HUD Pro?
+| | cdr_hud | HUD Pro |
+|---|---|---|
+| Price | free, MIT | €19.99 per server, updates included |
+| Status, speed, fuel, gear, belt, compass, voice | yes | yes |
+| Position | left or right | every element dragged where the player wants it |
+| Looks | one, with your accent colour | 8 status styles, 7 speedometers, 6 ready-made layouts |
+| Aircraft and boats | same display as in a car | own instruments: horizon, climb rate, rudder, anchor |
+| Money, job, clock, weapon, player ID | no | yes |
+| For the server owner | `config.lua` | publish your layout for everyone in the game, lock elements |
+| Colour blind palettes, streamer mode | no | yes |
+
+This HUD stays free and complete, no element in it is locked. If you change later, your players can import their settings into HUD Pro.
+
+**[▶ Try HUD Pro in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/)** · [Get HUD Pro](https://cedarscripts.gumroad.com/l/cdr-hud-pro) · [Docs](https://github.com/z27mohammed/cdr_hud_pro-docs)
+
+[![HUD Pro: seven speedometers, editor, status styles](.github/media/hud-pro.gif)](https://z27mohammed.github.io/cedar-demos/hud-pro/)
+
+*3D render with the real interface. Click to drive with it in your browser.*
 
 ## Install
 **[Download cdr_hud.zip](https://github.com/z27mohammed/cdr_hud/releases/latest/download/cdr_hud.zip)** and unpack it.
@@ -82,10 +102,6 @@ HUD gratuito per FiveM, per Qbox, QBCore ed ESX: vita, armatura, fame, sete, str
 
 ## More from Cedar Scripts
 **HUD Pro** is the big version of this HUD: players drag every element where they want it, you publish a default layout for the whole server and lock what should stay put. 8 status styles, 7 speedometers, instruments for aircraft and boats. Players can import their settings from this free HUD. **[Drive with it in your browser](https://z27mohammed.github.io/cedar-demos/hud-pro/)**, nothing to install.
-
-[![HUD Pro: seven speedometers, editor, status styles](.github/media/hud-pro.gif)](https://z27mohammed.github.io/cedar-demos/hud-pro/)
-
-*3D render with the real interface. Click to drive with it in your browser.*
 
 - **Free:** [cdr_fireworks](https://github.com/z27mohammed/cdr_fireworks), firework show designer with a New Year countdown. **[Try it in your browser](https://z27mohammed.github.io/cedar-demos/fireworks/)**
 - **Free:** [cdr_pocket](https://github.com/z27mohammed/cdr_pocket), a phone game for LB Phone and sd-phone. **[Play it in your browser](https://z27mohammed.github.io/cedar-demos/pocket/)**
